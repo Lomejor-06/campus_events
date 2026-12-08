@@ -5,7 +5,7 @@ Students find events, register and get a QR ticket. Lecturers publish events and
 
 The whole interface is available in **English, Naijá (Nigerian Pidgin), Yorùbá, Igbo and Hausa**.
 
-Live site: <https://campus-events-green.vercel.app>
+Live site: <https://multilingual-campus-events-management.vercel.app>
 
 > Built as a final-year project for the B.Sc. in Computer Science at LASUSTECH.
 
@@ -94,7 +94,7 @@ The first `npm run db:start` downloads the Supabase containers, so it takes a fe
    It works on an empty project and also upgrades a project that has the older schema, without losing data. Running it twice does no harm.
    Do this **before** deploying the new front end, because the new pages need the new tables and functions.
    Never run `supabase/seed.sql` on the live project.
-2. **Login links.** In **Authentication → URL Configuration**, set **Site URL** to your live address (for example `https://campus-events-green.vercel.app`) and add `https://campus-events-green.vercel.app/**` to **Redirect URLs**. Password-reset and confirmation emails use these.
+2. **Login links.** In **Authentication → URL Configuration**, set **Site URL** to your live address (for example `https://multilingual-campus-events-management.vercel.app`) and add `https://multilingual-campus-events-management.vercel.app/**` to **Redirect URLs**. Password-reset and confirmation emails use these.
 3. **Vercel.** In the Vercel project, go to **Settings → Environment Variables** and add `VITE_SUPABASE_URL` (the project URL) and `VITE_SUPABASE_ANON_KEY` (the anon or publishable key). Both are shown by the **Connect** button at the top of the Supabase dashboard. You can also add `VITE_CONTACT_EMAIL` and `VITE_CONTACT_PHONE`. Then redeploy.
 4. **First administrator.** Register on the live site, then run this in the Supabase SQL Editor with your own email:
 
