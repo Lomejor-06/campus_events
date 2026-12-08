@@ -30,3 +30,6 @@ dist-ssr
 .env.production
 .env.development
 .env.test
+
+# Claude Code (personal settings stay local)
+.claude/settings.local.json
