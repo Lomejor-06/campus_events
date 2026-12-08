@@ -285,6 +285,9 @@ h4, h5, h6 {
 
 // ---- Header ------------------------------------------------------------------
 .topbar {
+  // Above the sticky header (1030), so the language menu opens over it.
+  position: relative;
+  z-index: 1035;
   background: var(--lasu-ink);
   color: rgba(255, 255, 255, 0.72);
   font-size: 0.8rem;
