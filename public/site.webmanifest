@@ -1,0 +1,13 @@
+{
+  "name": "LASUSTECH Campus Events",
+  "short_name": "Campus Events",
+  "description": "Discover, schedule and register for events at Lagos State University of Science and Technology.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f6f7fb",
+  "theme_color": "#062f55",
+  "icons": [
+    { "src": "/images/crest-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/images/crest-180.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}
