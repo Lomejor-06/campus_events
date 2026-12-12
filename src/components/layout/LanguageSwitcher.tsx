@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../../contexts/auth';
-import { LANGUAGES, languageInfo } from '../../i18n/languages';
+import { MAIN_LANGUAGES, MORE_LANGUAGES, languageInfo, type LanguageInfo } from '../../i18n/languages';
 import { Dropdown } from '../ui/Dropdown';
 
 interface Props {
@@ -13,6 +13,30 @@ export function LanguageSwitcher({ variant = 'topbar', align = 'end' }: Props) {
   const { t, i18n } = useTranslation();
   const { saveLanguage } = useAuth();
   const current = languageInfo(i18n.language);
+
+  const option = (lang: LanguageInfo) => {
+    const active = lang.code === current.code;
+    return (
+      <button
+        key={lang.code}
+        type="button"
+        role="menuitemradio"
+        aria-checked={active}
+        className={`dropdown-item${active ? ' active' : ''}`}
+        onClick={() => void saveLanguage(lang.code)}
+      >
+        <span className="lang-option">
+          <span className="lang-code" aria-hidden="true">{lang.code}</span>
+          <span className="flex-grow-1 min-w-0">
+            <span className="lang-native d-block" lang={lang.code}>{lang.native}</span>
+            <span className="lang-english d-block">{lang.english}</span>
+          </span>
+          {lang.draft && <span className="lang-draft">{t('languages.draft')}</span>}
+          {active && <i className="bi bi-check2" aria-hidden="true" />}
+        </span>
+      </button>
+    );
+  };
 
   return (
     <Dropdown
@@ -28,30 +52,19 @@ export function LanguageSwitcher({ variant = 'topbar', align = 'end' }: Props) {
         </>
       }
     >
-      <h6 className="dropdown-header">{t('languages.title')}</h6>
-      {LANGUAGES.map((lang) => {
-        const active = lang.code === current.code;
-        return (
-          <button
-            key={lang.code}
-            type="button"
-            role="menuitemradio"
-            aria-checked={active}
-            lang={lang.code}
-            className={`dropdown-item${active ? ' active' : ''}`}
-            onClick={() => void saveLanguage(lang.code)}
-          >
-            <span className="lang-option">
-              <span className="lang-code">{lang.code}</span>
-              <span className="flex-grow-1">
-                <span className="lang-native d-block">{lang.native}</span>
-                <span className="lang-english d-block">{lang.english}</span>
-              </span>
-              {active && <i className="bi bi-check2" aria-hidden="true" />}
-            </span>
-          </button>
-        );
-      })}
+      <h6 className="dropdown-header">{t('languages.groupMain')}</h6>
+      <div className="lang-grid" role="group" aria-label={t('languages.groupMain')}>
+        {MAIN_LANGUAGES.map(option)}
+      </div>
+      <hr className="dropdown-divider" />
+      <h6 className="dropdown-header">{t('languages.groupMore')}</h6>
+      <div className="lang-grid" role="group" aria-label={t('languages.groupMore')}>
+        {MORE_LANGUAGES.map(option)}
+      </div>
+      <p className="lang-note">
+        <i className="bi bi-info-circle me-1" aria-hidden="true" />
+        {t('languages.draftNote')}
+      </p>
     </Dropdown>
   );
 }

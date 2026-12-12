@@ -460,6 +460,43 @@ h4, h5, h6 {
 // ---- Language switcher ---------------------------------------------------------
 .lang-menu {
   min-width: 17rem;
+  // 19 languages: scroll inside the menu instead of running off the screen.
+  max-height: min(78vh, 38rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-bottom: 0;
+
+  .lang-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.1rem; }
+
+  @include media-breakpoint-up(md) {
+    min-width: 34rem;
+    .lang-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  .lang-draft {
+    flex-shrink: 0;
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--lasu-muted);
+    border: 1px solid var(--hairline);
+    border-radius: 2rem;
+    padding: 0.05rem 0.4rem;
+  }
+
+  .lang-note {
+    position: sticky;
+    bottom: 0;
+    margin: 0.35rem -0.45rem 0;
+    padding: 0.6rem 1rem 0.7rem;
+    font-size: 0.74rem;
+    line-height: 1.4;
+    color: var(--lasu-muted);
+    background: #fff;
+    border-top: 1px solid var(--hairline);
+    max-width: 34rem;
+  }
 
   .lang-option {
     display: flex;
@@ -489,6 +526,7 @@ h4, h5, h6 {
   .dropdown-item.active, .dropdown-item:active {
     .lang-code { background: rgba(255, 255, 255, 0.2); color: #fff; }
     .lang-english { color: rgba(255, 255, 255, 0.75); }
+    .lang-draft { color: rgba(255, 255, 255, 0.85); border-color: rgba(255, 255, 255, 0.4); }
   }
 }
 
@@ -575,6 +613,7 @@ h4, h5, h6 {
 
 .next-item {
   display: flex;
+  min-width: 0; // lets long event titles shorten with "…" instead of pushing out of the card
   gap: 0.85rem;
   align-items: center;
   padding: 0.7rem;
@@ -1419,6 +1458,26 @@ h4, h5, h6 {
 
   .footer-links li + li { margin-top: 0.55rem; }
 
+  .footer-lang-label {
+    display: block;
+    color: #fff;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-bottom: 0.6rem;
+  }
+
+  .footer-select {
+    max-width: 20rem;
+    color: #fff;
+    background-color: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.22);
+    --bs-form-select-bg-img: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23ffffff' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+    &:focus { border-color: var(--lasu-gold); box-shadow: 0 0 0 0.2rem rgba(255, 255, 255, 0.15); }
+    option, optgroup { color: #0f172a; background-color: #fff; }
+  }
+
   .motto {
     font-family: var(--font-display);
     font-style: italic;
@@ -1513,6 +1572,70 @@ h4, h5, h6 {
   border: 1px solid var(--hairline);
 
   .sample-text { font-family: var(--font-display); font-size: 1.15rem; color: var(--lasu-navy); }
+}
+
+.lang-group-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 1.75rem 0 0.75rem;
+  font-family: $font-family-sans-serif;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--lasu-muted);
+}
+
+.lang-draft-pill {
+  font-size: 0.62rem;
+  letter-spacing: 0.06em;
+  padding: 0.1rem 0.45rem;
+  border-radius: 2rem;
+  border: 1px solid var(--hairline);
+  background: #fff;
+}
+
+.lang-chips {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr));
+  gap: 0.5rem;
+}
+
+.lang-chip {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.15rem;
+  min-width: 0;
+  padding: 0.65rem 0.8rem;
+  text-align: left;
+  border-radius: 0.85rem;
+  background: #f8fafc;
+  border: 1px solid var(--hairline);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+
+  &:hover { border-color: rgba(var(--bs-primary-rgb), 0.45); transform: translateY(-1px); }
+  &:focus-visible { outline: 0; box-shadow: 0 0 0 0.2rem rgba(var(--bs-primary-rgb), 0.25); }
+  &.active {
+    background: #fff;
+    border-color: var(--bs-primary);
+    box-shadow: 0 0 0 0.2rem rgba(var(--bs-primary-rgb), 0.12);
+  }
+
+  .lang-chip-greeting {
+    font-family: var(--font-display);
+    font-size: 1.02rem;
+    line-height: 1.25;
+    color: var(--lasu-navy);
+    padding-right: 1.1rem;
+    overflow-wrap: anywhere;
+  }
+  .lang-chip-name { font-size: 0.74rem; color: var(--lasu-muted); }
+  .lang-chip-check { position: absolute; top: 0.55rem; right: 0.6rem; color: var(--bs-primary); }
+
+  @media (prefers-reduced-motion: reduce) { transition: none; &:hover { transform: none; } }
 }
 
 .accordion {

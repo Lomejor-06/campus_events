@@ -140,6 +140,10 @@ const en = {
     reviewNote: 'Translations by the project team. Suggestions from native speakers are welcome.',
     use: 'Use',
     inUse: 'In use',
+    groupMain: 'Main languages',
+    groupMore: 'More Nigerian languages',
+    draft: 'Draft',
+    draftNote: 'Languages marked “Draft” are first translations and may contain mistakes; some are still partly in English. Corrections from native speakers are welcome.',
   },
 
   home: {
@@ -187,7 +191,7 @@ const en = {
     languages: {
       eyebrow: 'Multilingual by design',
       title: 'Speak your language',
-      lead: 'Campus Events is fully available in English, Nigerian Pidgin, Yorùbá, Igbo and Hausa — tap a language to switch.',
+      lead: 'Use Campus Events in English or in any of {{total}} Nigerian languages — tap a language to switch.',
     },
     organisers: {
       title: 'Organising something?',
@@ -305,6 +309,8 @@ const en = {
     more: '+{{count}} more',
     noEvents: 'No events in this period.',
     legend: 'Categories',
+    previous: 'Previous',
+    next: 'Next',
   },
 
   tickets: {
@@ -419,7 +425,7 @@ const en = {
       points: {
         tickets: 'Instant QR tickets for every event',
         alerts: 'Alerts when events change or new ones are published',
-        language: 'Available in five Nigerian languages',
+        language: 'Available in English and {{total}} Nigerian languages',
       },
     },
     login: {
@@ -861,7 +867,7 @@ const en = {
     lead: 'A multilingual event management system for Lagos State University of Science and Technology.',
     mission: {
       title: 'Why we built it',
-      text: 'Notices on boards and messages in group chats are easy to miss — and they are rarely in the language people are most comfortable reading. Campus Events brings every event into one trusted place, with registration, tickets and reminders, in five Nigerian languages.',
+      text: 'Notices on boards and messages in group chats are easy to miss — and they are rarely in the language people are most comfortable reading. Campus Events brings every event into one trusted place, with registration, tickets and reminders, in English and {{total}} Nigerian languages.',
     },
     features: {
       title: 'What it does',
@@ -871,7 +877,7 @@ const en = {
         tickets: { title: 'QR tickets and door check-in', text: 'Each registration gets a unique ticket code; organisers check people in at the door.' },
         schedule: { title: 'No venue clashes', text: 'Two published events cannot book the same venue at the same time.' },
         notify: { title: 'Live notifications', text: 'Attendees hear about cancellations and changes the moment they happen.' },
-        language: { title: 'Five languages', text: 'English, Nigerian Pidgin, Yorùbá, Igbo and Hausa — switch at any time.' },
+        language: { title: '{{total}} Nigerian languages', text: 'Naijá, Yorùbá, Igbo, Hausa, Fulfulde, Kanuri, Tiv, Ẹ̀dó, Efịk and more, as well as English — switch at any time.' },
       },
     },
     roles: {

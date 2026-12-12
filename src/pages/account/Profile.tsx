@@ -2,7 +2,7 @@ import { useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../../contexts/auth';
 import { useToast } from '../../contexts/toast';
-import { LANGUAGES, isLanguageCode } from '../../i18n/languages';
+import { LanguageSelect } from '../../components/layout/LanguageSelect';
 import { useFormat } from '../../i18n/useFormat';
 import { initials } from '../../lib/display';
 import { errorMessage } from '../../lib/errors';
@@ -282,20 +282,7 @@ function ProfileView({ profile, userId }: { profile: ProfileRow; userId: string 
                   <i className="bi bi-translate me-2" aria-hidden="true" />
                   {t('profile.language')}
                 </label>
-                <select
-                  id="p-lang"
-                  className="form-select"
-                  value={i18n.language}
-                  onChange={(e) => {
-                    if (isLanguageCode(e.target.value)) void saveLanguage(e.target.value);
-                  }}
-                >
-                  {LANGUAGES.map((lang) => (
-                    <option key={lang.code} value={lang.code}>
-                      {lang.native} — {lang.english}
-                    </option>
-                  ))}
-                </select>
+                <LanguageSelect id="p-lang" value={i18n.language} onChange={(code) => void saveLanguage(code)} />
                 <div className="form-text">{t('profile.languageHint')}</div>
               </div>
 

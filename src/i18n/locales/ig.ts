@@ -141,6 +141,10 @@ const ig: Translation = {
     reviewNote: 'Ndị otu ọrụ a sụgharịrị ya. Anyị na-anabata ndụmọdụ site n’aka ndị asụsụ ahụ bụ asụsụ obodo ha.',
     use: 'Jiri ya',
     inUse: 'Ị na-eji ya',
+    groupMain: 'Asụsụ ndị bụ isi',
+    groupMore: 'Asụsụ Naịjirịa ndị ọzọ',
+    draft: 'Nsụgharị mbụ',
+    draftNote: 'Asụsụ ndị e dere “Nsụgharị mbụ” n’akụkụ ha bụ nsụgharị mbụ, ha nwekwara ike inwe mperi. Ụfọdụ n’ime ha ka nwere asụsụ Bekee. Anyị na-anabata mmezi site n’aka ndị asụsụ ahụ bụ asụsụ obodo ha.',
   },
 
   home: {
@@ -188,7 +192,7 @@ const ig: Translation = {
     languages: {
       eyebrow: 'Ọtụtụ asụsụ',
       title: 'Sụọ asụsụ gị',
-      lead: 'Campus Events dị n’uju n’asụsụ Bekee, Naijá (Pidgin), Yorùbá, Igbo na Hausa — pịa otu asụsụ ka ịgbanwee.',
+      lead: 'Jiri Campus Events na Bekee ma ọ bụ n’asụsụ ọ bụla n’ime asụsụ Naịjirịa {{total}} — pịa otu asụsụ ka ịgbanwee.',
     },
     organisers: {
       title: 'Ị na-ahazi ihe?',
@@ -306,6 +310,8 @@ const ig: Translation = {
     more: '+{{count}} ọzọ',
     noEvents: 'Enweghị mmemme n’oge a.',
     legend: 'Ụdị',
+    previous: 'Nke gara aga',
+    next: 'Nke na-esote',
   },
 
   tickets: {
@@ -420,7 +426,7 @@ const ig: Translation = {
       points: {
         tickets: 'Tiketi QR ozugbo maka mmemme ọ bụla',
         alerts: 'Ọkwa mgbe mmemme gbanwere ma ọ bụ mgbe e bipụtara nke ọhụrụ',
-        language: 'Ọ dị n’asụsụ Naịjirịa ise',
+        language: 'Ọ dị na Bekee na asụsụ Naịjirịa {{total}}',
       },
     },
     login: {
@@ -862,7 +868,7 @@ const ig: Translation = {
     lead: 'Sistemụ njikwa mmemme n’ọtụtụ asụsụ maka Lagos State University of Science and Technology.',
     mission: {
       title: 'Ihe mere anyị ji wuo ya',
-      text: 'Ọkwa dị na bọọdụ na ozi dị na ìgwè mkparịta ụka dị mfe ịgafe — ha anaghịkwa adịkarị n’asụsụ ndị mmadụ kacha nwee obi ụtọ ịgụ. Campus Events na-akpọkọta mmemme niile n’otu ebe a pụrụ ịtụkwasị obi, ya na ndebanye aha, tiketi na ncheta, n’asụsụ Naịjirịa ise.',
+      text: 'Ọkwa dị na bọọdụ na ozi dị na ìgwè mkparịta ụka dị mfe ịgafe — ha anaghịkwa adịkarị n’asụsụ ndị mmadụ kacha nwee obi ụtọ ịgụ. Campus Events na-akpọkọta mmemme niile n’otu ebe a pụrụ ịtụkwasị obi, ya na ndebanye aha, tiketi na ncheta, na Bekee na asụsụ Naịjirịa {{total}}.',
     },
     features: {
       title: 'Ihe ọ na-eme',
@@ -872,7 +878,7 @@ const ig: Translation = {
         tickets: { title: 'Tiketi QR na nbanye n’ọnụ ụzọ', text: 'Ndebanye aha ọ bụla nwere koodu tiketi nke ya; ndị nhazi na-abanye ndị mmadụ n’ọnụ ụzọ.' },
         schedule: { title: 'Enweghị ndaba ebe mmemme', text: 'Mmemme abụọ ebipụtara enweghị ike iji otu ebe n’otu oge.' },
         notify: { title: 'Ọkwa ozugbo', text: 'Ndị debanyere aha na-anụ maka nkagbu na mgbanwe ozugbo ha mere.' },
-        language: { title: 'Asụsụ ise', text: 'Bekee, Naijá (Pidgin), Yorùbá, Igbo na Hausa — gbanwee mgbe ọ bụla.' },
+        language: { title: 'Asụsụ Naịjirịa {{total}}', text: 'Naijá, Yorùbá, Igbo, Hausa, Fulfulde, Kanuri, Tiv, Ẹ̀dó, Efịk na ndị ọzọ, tinyere Bekee — gbanwee mgbe ọ bụla.' },
       },
     },
     roles: {

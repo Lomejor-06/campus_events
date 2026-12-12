@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../contexts/auth';
-import { LANGUAGES } from '../i18n/languages';
+import { LANGUAGES, NIGERIAN_LANGUAGE_COUNT } from '../i18n/languages';
 import { useDocumentTitle } from '../lib/useDocumentTitle';
 import { PageBand, PageBody } from '../components/layout/PageBand';
 
@@ -41,7 +41,7 @@ export default function About() {
             <section className="surface p-4 p-md-5">
               <h2 className="section-title">{t('about.mission.title')}</h2>
               <div className="divider-gold my-3" />
-              <p className="prose mb-0">{t('about.mission.text')}</p>
+              <p className="prose mb-0">{t('about.mission.text', { total: NIGERIAN_LANGUAGE_COUNT })}</p>
             </section>
 
             <section aria-labelledby="about-features">
@@ -55,7 +55,7 @@ export default function About() {
                       <span className={`icon-tile ${f.tone}`}>
                         <i className={`bi ${f.icon}`} aria-hidden="true" />
                       </span>
-                      <h3>{t(`about.features.items.${f.key}.title`)}</h3>
+                      <h3>{t(`about.features.items.${f.key}.title`, { total: NIGERIAN_LANGUAGE_COUNT })}</h3>
                       <p>{t(`about.features.items.${f.key}.text`)}</p>
                     </div>
                   </div>
@@ -129,7 +129,8 @@ export default function About() {
                     </button>
                   ))}
                 </div>
-                <p className="small text-secondary mt-3 mb-0">{t('languages.reviewNote')}</p>
+                <p className="small text-secondary mt-3 mb-1">{t('languages.reviewNote')}</p>
+                <p className="small text-secondary mb-0">{t('languages.draftNote')}</p>
               </div>
 
               <Link to="/help" className="surface surface-hover p-4 d-flex align-items-center gap-3 text-decoration-none text-body">

@@ -141,6 +141,10 @@ const ha: Translation = {
     reviewNote: 'Ƙungiyar aikin ce ta yi wannan fassara. Muna maraba da gyara daga masu harshen.',
     use: 'Yi amfani',
     inUse: 'Ana amfani',
+    groupMain: 'Manyan harsuna',
+    groupMore: 'Ƙarin harsunan Najeriya',
+    draft: 'Daftari',
+    draftNote: 'Harsunan da aka yi wa alamar “Daftari” fassarori ne na farko, kuma suna iya samun kurakurai. Wasu har yanzu suna da Turanci a ciki. Muna maraba da gyara daga masu harshen.',
   },
 
   home: {
@@ -188,7 +192,7 @@ const ha: Translation = {
     languages: {
       eyebrow: 'Harsuna da yawa',
       title: 'Yi amfani da harshenka',
-      lead: 'Campus Events yana cikakke cikin Turanci, Naijá (Pidgin), Yorùbá, Igbo da Hausa — taɓa harshe ɗaya don canzawa.',
+      lead: 'Yi amfani da Campus Events cikin Turanci ko kowane ɗaya daga cikin harsunan Najeriya {{total}} — taɓa harshe ɗaya don canzawa.',
     },
     organisers: {
       title: 'Kana shirya wani abu?',
@@ -306,6 +310,8 @@ const ha: Translation = {
     more: '+{{count}} ƙari',
     noEvents: 'Babu tarurruka a wannan lokaci.',
     legend: 'Nau’o’i',
+    previous: 'Na baya',
+    next: 'Na gaba',
   },
 
   tickets: {
@@ -420,7 +426,7 @@ const ha: Translation = {
       points: {
         tickets: 'Tikitin QR nan take ga kowane taro',
         alerts: 'Sanarwa idan taro ya canza ko aka wallafa sabo',
-        language: 'Akwai shi cikin harsunan Najeriya guda biyar',
+        language: 'Akwai shi cikin Turanci da harsunan Najeriya {{total}}',
       },
     },
     login: {
@@ -862,7 +868,7 @@ const ha: Translation = {
     lead: 'Tsarin sarrafa tarurruka mai harsuna da yawa don Lagos State University of Science and Technology.',
     mission: {
       title: 'Dalilin da ya sa muka gina shi',
-      text: 'Takardun sanarwa a allo da saƙonnin rukuni suna da sauƙin ɓacewa — kuma galibi ba sa cikin harshen da mutane suka fi jin daɗin karantawa. Campus Events yana tattara duk tarurruka a wuri ɗaya amintacce, tare da rajista, tikiti da tunatarwa, cikin harsunan Najeriya guda biyar.',
+      text: 'Takardun sanarwa a allo da saƙonnin rukuni suna da sauƙin ɓacewa — kuma galibi ba sa cikin harshen da mutane suka fi jin daɗin karantawa. Campus Events yana tattara duk tarurruka a wuri ɗaya amintacce, tare da rajista, tikiti da tunatarwa, cikin Turanci da harsunan Najeriya {{total}}.',
     },
     features: {
       title: 'Abin da yake yi',
@@ -872,7 +878,7 @@ const ha: Translation = {
         tickets: { title: 'Tikitin QR da shigarwa a ƙofa', text: 'Kowace rajista tana da lambar tikiti ta musamman; masu shiryawa suna shigar da mutane a ƙofa.' },
         schedule: { title: 'Babu karo na wuri', text: 'Tarurruka biyu da aka wallafa ba za su iya amfani da wuri ɗaya a lokaci ɗaya ba.' },
         notify: { title: 'Sanarwa nan take', text: 'Waɗanda suka yi rajista suna jin labarin soke-soke da canje-canje da zarar sun faru.' },
-        language: { title: 'Harsuna biyar', text: 'Turanci, Naijá (Pidgin), Yorùbá, Igbo da Hausa — canza a kowane lokaci.' },
+        language: { title: 'Harsunan Najeriya {{total}}', text: 'Naijá, Yorùbá, Igbo, Hausa, Fulfulde, Kanuri, Tiv, Ẹ̀dó, Efịk da sauransu, tare da Turanci — canza a kowane lokaci.' },
       },
     },
     roles: {

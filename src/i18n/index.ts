@@ -1,14 +1,14 @@
-import i18n from 'i18next';
+import i18n, { type Resource } from 'i18next';
 import { initReactI18next } from 'react-i18next';
-import en from './locales/en';
-import pcm from './locales/pcm';
-import yo from './locales/yo';
-import ig from './locales/ig';
-import ha from './locales/ha';
+import en, { type Translation } from './locales/en';
 import { LANGUAGE_CODES, isLanguageCode } from './languages';
 import type { LanguageCode } from '../types';
 
 const STORAGE_KEY = 'campus.language';
+
+// English is built in (it is also the fallback for any missing text). Every
+// other language is its own small file, downloaded the first time it is used.
+const loaders = import.meta.glob<Translation>(['./locales/*.ts', '!./locales/en.ts'], { import: 'default' });
 
 function readStoredLanguage(): LanguageCode | null {
   try {
@@ -29,20 +29,10 @@ function detectLanguage(): LanguageCode {
   return 'en';
 }
 
-void i18n.use(initReactI18next).init({
-  resources: {
-    en: { translation: en },
-    pcm: { translation: pcm },
-    yo: { translation: yo },
-    ig: { translation: ig },
-    ha: { translation: ha },
-  },
-  lng: detectLanguage(),
-  fallbackLng: 'en',
-  supportedLngs: LANGUAGE_CODES,
-  interpolation: { escapeValue: false },
-  returnNull: false,
-});
+async function fetchTranslation(code: LanguageCode): Promise<Translation | null> {
+  const load = loaders[`./locales/${code}.ts`];
+  return load ? load() : null;
+}
 
 function applyLanguage(code: string) {
   document.documentElement.lang = code;
@@ -53,11 +43,46 @@ function applyLanguage(code: string) {
   }
 }
 
-applyLanguage(i18n.language);
-i18n.on('languageChanged', applyLanguage);
+/** Resolves once the starting language is loaded. Render the app after this. */
+export const i18nReady: Promise<void> = (async () => {
+  const wanted = detectLanguage();
+  const resources: Resource = { en: { translation: en } };
+  if (wanted !== 'en') {
+    try {
+      const strings = await fetchTranslation(wanted);
+      if (strings) resources[wanted] = { translation: strings };
+    } catch {
+      // Offline or a failed download: start in English instead.
+    }
+  }
 
-export function setLanguage(code: LanguageCode) {
-  return i18n.changeLanguage(code);
+  await i18n.use(initReactI18next).init({
+    resources,
+    lng: resources[wanted] ? wanted : 'en',
+    fallbackLng: 'en',
+    supportedLngs: LANGUAGE_CODES,
+    partialBundledLanguages: true,
+    interpolation: { escapeValue: false },
+    returnNull: false,
+  });
+
+  applyLanguage(i18n.language);
+  i18n.on('languageChanged', applyLanguage);
+})();
+
+/** Downloads a language if needed, then switches the whole site to it. */
+export async function setLanguage(code: LanguageCode) {
+  if (code !== 'en' && !i18n.hasResourceBundle(code, 'translation')) {
+    let strings: Translation | null = null;
+    try {
+      strings = await fetchTranslation(code);
+    } catch {
+      return; // Could not download it (offline): keep the current language.
+    }
+    if (!strings) return;
+    i18n.addResourceBundle(code, 'translation', strings, true, true);
+  }
+  await i18n.changeLanguage(code);
 }
 
 export function currentLanguage(): LanguageCode {

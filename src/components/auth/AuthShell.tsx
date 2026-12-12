@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { LANGUAGES } from '../../i18n/languages';
+import { LANGUAGES, NIGERIAN_LANGUAGE_COUNT } from '../../i18n/languages';
 
 /** Two-column layout for sign-in pages: campus photo on the left, the form on the right. */
 export function AuthShell({ children, wide }: { children: ReactNode; wide?: boolean }) {
@@ -26,7 +26,7 @@ export function AuthShell({ children, wide }: { children: ReactNode; wide?: bool
                 <span className="icon-tile gold" style={{ width: '2.2rem', height: '2.2rem', fontSize: '1rem' }}>
                   <i className={`bi ${key === 'tickets' ? 'bi-qr-code' : key === 'alerts' ? 'bi-bell' : 'bi-translate'}`} aria-hidden="true" />
                 </span>
-                <span>{t(`auth.aside.points.${key}`)}</span>
+                <span>{t(`auth.aside.points.${key}`, { total: NIGERIAN_LANGUAGE_COUNT })}</span>
               </li>
             ))}
           </ul>

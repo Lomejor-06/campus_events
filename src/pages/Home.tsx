@@ -2,7 +2,7 @@ import { useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../contexts/auth';
-import { LANGUAGES } from '../i18n/languages';
+import { LANGUAGES, MAIN_LANGUAGES, MORE_LANGUAGES, NIGERIAN_LANGUAGE_COUNT } from '../i18n/languages';
 import { useFormat } from '../i18n/useFormat';
 import { categoryIcon, categoryLabel, categoryStyle } from '../lib/display';
 import { useDocumentTitle } from '../lib/useDocumentTitle';
@@ -234,19 +234,23 @@ export default function Home() {
       </section>
 
       <section className="container py-5">
-        <div className="row g-4 g-lg-5 align-items-center py-lg-3">
-          <div className="col-lg-5">
+        <div className="row g-4 g-lg-5 align-items-start py-lg-3">
+          <div className="col-lg-5 sticky-lg-top" style={{ top: '6.5rem' }}>
             <div className="eyebrow">{t('home.languages.eyebrow')}</div>
             <h2 className="section-title">{t('home.languages.title')}</h2>
-            <p className="section-lead">{t('home.languages.lead')}</p>
-            <p className="small text-secondary mb-0">
+            <p className="section-lead">{t('home.languages.lead', { total: NIGERIAN_LANGUAGE_COUNT })}</p>
+            <p className="small text-secondary mb-2">
               <i className="bi bi-info-circle me-1" aria-hidden="true" />
               {t('languages.reviewNote')}
+            </p>
+            <p className="small text-secondary mb-0">
+              <i className="bi bi-pencil-square me-1" aria-hidden="true" />
+              {t('languages.draftNote')}
             </p>
           </div>
           <div className="col-lg-7">
             <div className="d-grid gap-2">
-              {LANGUAGES.map((lang) => {
+              {MAIN_LANGUAGES.map((lang) => {
                 const active = i18n.language === lang.code;
                 return (
                   <button
@@ -272,6 +276,34 @@ export default function Home() {
                     ) : (
                       <span className="btn btn-sm btn-soft flex-shrink-0">{t('languages.use')}</span>
                     )}
+                  </button>
+                );
+              })}
+            </div>
+
+            <h3 className="lang-group-title">
+              {t('languages.groupMore')}
+              <span className="lang-draft-pill">{t('languages.draft')}</span>
+            </h3>
+            <div className="lang-chips">
+              {MORE_LANGUAGES.map((lang) => {
+                const active = i18n.language === lang.code;
+                return (
+                  <button
+                    type="button"
+                    key={lang.code}
+                    className={`lang-chip${active ? ' active' : ''}`}
+                    onClick={() => void saveLanguage(lang.code)}
+                    aria-pressed={active}
+                  >
+                    <span className="lang-chip-greeting" lang={lang.code}>
+                      {lang.greeting}
+                    </span>
+                    <span className="lang-chip-name">
+                      <span lang={lang.code}>{lang.native}</span>
+                      {lang.english !== lang.native && <> · {lang.english}</>}
+                    </span>
+                    {active && <i className="bi bi-check-circle-fill lang-chip-check" aria-hidden="true" />}
                   </button>
                 );
               })}
