@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { useAuth } from '../../contexts/auth';
 import { useToast } from '../../contexts/toast';
 import { currentLanguage } from '../../i18n';
-import { LANGUAGES, isLanguageCode } from '../../i18n/languages';
+import { LanguageSelect } from '../../components/layout/LanguageSelect';
 import { firstName } from '../../lib/display';
 import { errorMessage } from '../../lib/errors';
 import { safeNext } from '../../lib/routing';
@@ -266,18 +266,7 @@ export default function Register() {
               <label className="form-label" htmlFor="reg-lang">
                 {t('auth.register.language')}
               </label>
-              <select
-                id="reg-lang"
-                className="form-select"
-                value={form.language}
-                onChange={(e) => isLanguageCode(e.target.value) && set('language', e.target.value)}
-              >
-                {LANGUAGES.map((lang) => (
-                  <option key={lang.code} value={lang.code}>
-                    {lang.native} — {lang.english}
-                  </option>
-                ))}
-              </select>
+              <LanguageSelect id="reg-lang" value={form.language} onChange={(code) => set('language', code)} />
             </div>
           </div>
         </div>

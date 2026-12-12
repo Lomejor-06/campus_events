@@ -140,6 +140,10 @@ const pcm: Translation = {
     reviewNote: 'Na di project team translate am. If you sabi di language well, your suggestion dey welcome.',
     use: 'Use am',
     inUse: 'Na dis one you dey use',
+    groupMain: 'Di main languages',
+    groupMore: 'More Naija languages',
+    draft: 'Draft',
+    draftNote: 'Di languages wey get “Draft” na first translation, so mistake fit dey inside, and some still get English for inside. If you sabi di language well, abeg help us correct am.',
   },
 
   home: {
@@ -187,7 +191,7 @@ const pcm: Translation = {
     languages: {
       eyebrow: 'Many languages',
       title: 'Talk your own language',
-      lead: 'Campus Events dey full for English, Naijá (Pidgin), Yorùbá, Igbo and Hausa — tap one language to change am.',
+      lead: 'Use Campus Events for English or any of {{total}} Nigerian languages — tap one language to change am.',
     },
     organisers: {
       title: 'You dey organise something?',
@@ -305,6 +309,8 @@ const pcm: Translation = {
     more: '+{{count}} more',
     noEvents: 'No event for dis time.',
     legend: 'Categories',
+    previous: 'Di one wey pass',
+    next: 'Di next one',
   },
 
   tickets: {
@@ -419,7 +425,7 @@ const pcm: Translation = {
       points: {
         tickets: 'QR ticket sharp-sharp for every event',
         alerts: 'Alert when event change or new one show',
-        language: 'E dey for five Nigerian languages',
+        language: 'E dey for English and {{total}} Nigerian languages',
       },
     },
     login: {
@@ -861,7 +867,7 @@ const pcm: Translation = {
     lead: 'Event management system wey get many languages for Lagos State University of Science and Technology.',
     mission: {
       title: 'Why we build am',
-      text: 'Notice for board and message for group chat dey easy to miss — and dem no dey come for di language wey people sabi read pass. Campus Events bring every event come one place wey you fit trust, with registration, tickets and reminders, for five Nigerian languages.',
+      text: 'Notice for board and message for group chat dey easy to miss — and dem no dey come for di language wey people sabi read pass. Campus Events bring every event come one place wey you fit trust, with registration, tickets and reminders, for English and {{total}} Nigerian languages.',
     },
     features: {
       title: 'Wetin e dey do',
@@ -871,7 +877,7 @@ const pcm: Translation = {
         tickets: { title: 'QR tickets and gate check-in', text: 'Every registration get im own ticket code; organisers dey check people in for gate.' },
         schedule: { title: 'No venue clash', text: 'Two published events no fit book di same venue for di same time.' },
         notify: { title: 'Live notifications', text: 'People wey register dey hear about cancellation and changes di moment e happen.' },
-        language: { title: 'Five languages', text: 'English, Naijá (Pidgin), Yorùbá, Igbo and Hausa — change am anytime.' },
+        language: { title: '{{total}} Nigerian languages', text: 'Naijá, Yorùbá, Igbo, Hausa, Fulfulde, Kanuri, Tiv, Ẹ̀dó, Efịk and plenty more, plus English — change am anytime.' },
       },
     },
     roles: {

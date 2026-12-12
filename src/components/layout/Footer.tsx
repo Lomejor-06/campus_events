@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../../contexts/auth';
-import { LANGUAGES } from '../../i18n/languages';
+import { LanguageSelect } from './LanguageSelect';
 
 const contactEmail = import.meta.env.VITE_CONTACT_EMAIL;
 const contactPhone = import.meta.env.VITE_CONTACT_PHONE;
@@ -87,20 +87,16 @@ export function Footer() {
               <li><Link to="/terms">{t('footer.terms')}</Link></li>
               <li><Link to="/privacy">{t('footer.privacy')}</Link></li>
             </ul>
-            <div className="d-flex flex-wrap gap-2" aria-label={t('nav.language')}>
-              {LANGUAGES.map((lang) => (
-                <button
-                  key={lang.code}
-                  type="button"
-                  lang={lang.code}
-                  onClick={() => void saveLanguage(lang.code)}
-                  className={`btn btn-sm ${i18n.language === lang.code ? 'btn-gold' : 'btn-ghost-light'}`}
-                  aria-pressed={i18n.language === lang.code}
-                >
-                  {lang.native}
-                </button>
-              ))}
-            </div>
+            <label htmlFor="footer-language" className="footer-lang-label">
+              <i className="bi bi-translate me-2" aria-hidden="true" />
+              {t('nav.language')}
+            </label>
+            <LanguageSelect
+              id="footer-language"
+              className="form-select form-select-sm footer-select"
+              value={i18n.language}
+              onChange={(code) => void saveLanguage(code)}
+            />
           </div>
         </div>
       </div>

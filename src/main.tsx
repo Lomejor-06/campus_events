@@ -7,13 +7,15 @@ import '@fontsource-variable/noto-serif-display';
 import 'bootstrap-icons/font/bootstrap-icons.css';
 import './styles/theme.scss';
 
-// Sets up translations before the first render.
-import './i18n';
+// Sets up translations; the chosen language is loaded before the first render.
+import { i18nReady } from './i18n';
 
 import App from './App';
 
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
-);
+void i18nReady.then(() => {
+  createRoot(document.getElementById('root')!).render(
+    <StrictMode>
+      <App />
+    </StrictMode>,
+  );
+});

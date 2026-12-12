@@ -141,6 +141,10 @@ const yo: Translation = {
     reviewNote: 'Ẹgbẹ́ iṣẹ́ àkànṣe yìí ló ṣe ìtúmọ̀ náà. A ń fi ayọ̀ gba àbá láti ọ̀dọ̀ àwọn tí èdè náà jẹ́ èdè abínibí wọn.',
     use: 'Lò ó',
     inUse: 'Ó ń lò lọ́wọ́',
+    groupMain: 'Àwọn èdè pàtàkì',
+    groupMore: 'Àwọn èdè Nàìjíríà mìíràn',
+    draft: 'Ẹ̀dà àkọ́kọ́',
+    draftNote: 'Àwọn èdè tí a sàmì sí “Ẹ̀dà àkọ́kọ́” jẹ́ ìtúmọ̀ àkọ́kọ́, wọ́n sì lè ní àṣìṣe. Àwọn kan ṣì ní èdè Gẹ̀ẹ́sì nínú. A ń fi ayọ̀ gba àtúnṣe láti ọ̀dọ̀ àwọn tí èdè náà jẹ́ èdè abínibí wọn.',
   },
 
   home: {
@@ -188,7 +192,7 @@ const yo: Translation = {
     languages: {
       eyebrow: 'Èdè púpọ̀',
       title: 'Sọ èdè rẹ',
-      lead: 'Campus Events wà ní kíkún ní èdè Gẹ̀ẹ́sì, Naijá (Pidgin), Yorùbá, Igbo àti Hausa — tẹ èdè kan láti yí i padà.',
+      lead: 'Lo Campus Events ní èdè Gẹ̀ẹ́sì tàbí èyíkéyìí nínú èdè Nàìjíríà {{total}} — tẹ èdè kan láti yí i padà.',
     },
     organisers: {
       title: 'Ṣé o ń ṣètò nǹkan kan?',
@@ -306,6 +310,8 @@ const yo: Translation = {
     more: '+{{count}} sí i',
     noEvents: 'Kò sí ìṣẹ̀lẹ̀ ní àkókò yìí.',
     legend: 'Ìsọ̀rí',
+    previous: 'Èyí tó ṣáájú',
+    next: 'Èyí tó kàn',
   },
 
   tickets: {
@@ -420,7 +426,7 @@ const yo: Translation = {
       points: {
         tickets: 'Tíkẹ́ẹ̀tì QR lẹ́sẹ̀kẹsẹ̀ fún gbogbo ìṣẹ̀lẹ̀',
         alerts: 'Ìfitónilétí nígbà tí ìṣẹ̀lẹ̀ bá yípadà tàbí tí tuntun bá jáde',
-        language: 'Ó wà ní èdè Nàìjíríà márùn-ún',
+        language: 'Ó wà ní èdè Gẹ̀ẹ́sì àti èdè Nàìjíríà {{total}}',
       },
     },
     login: {
@@ -862,7 +868,7 @@ const yo: Translation = {
     lead: 'Ètò ìṣàkóso ìṣẹ̀lẹ̀ ní onírúurú èdè fún Lagos State University of Science and Technology.',
     mission: {
       title: 'Ìdí tí a fi kọ́ ọ',
-      text: 'Ìkéde orí pátákó àti ọ̀rọ̀ inú àwọn ẹgbẹ́ ìfọ̀rọ̀wérọ̀ rọrùn láti pàdánù — wọn kì í sì í sábà wà ní èdè tí ènìyàn fẹ́ràn láti kà jù. Campus Events kó gbogbo ìṣẹ̀lẹ̀ jọ sí ibì kan tí a lè gbẹ́kẹ̀lé, pẹ̀lú ìforúkọsílẹ̀, tíkẹ́ẹ̀tì àti ìránnilétí, ní èdè Nàìjíríà márùn-ún.',
+      text: 'Ìkéde orí pátákó àti ọ̀rọ̀ inú àwọn ẹgbẹ́ ìfọ̀rọ̀wérọ̀ rọrùn láti pàdánù — wọn kì í sì í sábà wà ní èdè tí ènìyàn fẹ́ràn láti kà jù. Campus Events kó gbogbo ìṣẹ̀lẹ̀ jọ sí ibì kan tí a lè gbẹ́kẹ̀lé, pẹ̀lú ìforúkọsílẹ̀, tíkẹ́ẹ̀tì àti ìránnilétí, ní èdè Gẹ̀ẹ́sì àti èdè Nàìjíríà {{total}}.',
     },
     features: {
       title: 'Ohun tí ó ń ṣe',
@@ -872,7 +878,7 @@ const yo: Translation = {
         tickets: { title: 'Tíkẹ́ẹ̀tì QR àti ìwọlé ní ẹnu-ọ̀nà', text: 'Ìforúkọsílẹ̀ kọ̀ọ̀kan ní kóòdù tíkẹ́ẹ̀tì tirẹ̀; àwọn olùṣètò ń kọ ènìyàn wọlé ní ẹnu-ọ̀nà.' },
         schedule: { title: 'Kò sí ìkọlura ibi ìṣẹ̀lẹ̀', text: 'Ìṣẹ̀lẹ̀ méjì tí a ti gbé jáde kò lè gba ibì kan náà ní àkókò kan náà.' },
         notify: { title: 'Ìfitónilétí lẹ́sẹ̀kẹsẹ̀', text: 'Àwọn olùkópa ń gbọ́ nípa ìfagilé àti àyípadà ní kété tí wọ́n bá ṣẹlẹ̀.' },
-        language: { title: 'Èdè márùn-ún', text: 'Gẹ̀ẹ́sì, Naijá (Pidgin), Yorùbá, Igbo àti Hausa — yí i padà nígbàkúùgbà.' },
+        language: { title: 'Èdè Nàìjíríà {{total}}', text: 'Naijá, Yorùbá, Igbo, Hausa, Fulfulde, Kanuri, Tiv, Ẹ̀dó, Efịk àti àwọn mìíràn, pẹ̀lú Gẹ̀ẹ́sì — yí i padà nígbàkúùgbà.' },
       },
     },
     roles: {

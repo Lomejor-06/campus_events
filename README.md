@@ -3,7 +3,7 @@
 A multilingual campus event management system for **Lagos State University of Science and Technology (LASUSTECH)**, Ikorodu.
 Students find events, register and get a QR ticket. Lecturers publish events and check people in at the door. Administrators approve lecturers, send announcements and keep the reference data in order.
 
-The whole interface is available in **English, Naijá (Nigerian Pidgin), Yorùbá, Igbo and Hausa**.
+The whole interface is available in **English and 18 Nigerian languages**: Naijá (Nigerian Pidgin), Yorùbá, Igbo and Hausa, plus Ẹ̀dó, Efịk, Fulfulde, Gungbe (Egun), Ibibio, Igala, Izon (Ijaw), Jju, Kanuri, Nupe, Obolo, Tiv, Tyap and Urhobo.
 
 Live site: <https://multilingual-campus-events-management.vercel.app>
 
@@ -140,19 +140,26 @@ scripts/
 ## Translations
 
 Each language is one file in [`src/i18n/locales/`](src/i18n/locales/). `en.ts` is the master, and every other file must have exactly the same keys; TypeScript reports any key that is missing or extra.
+Only English is part of the main download. Every other language is its own small file, fetched the first time someone picks it.
 After editing a translation, run:
 
 ```powershell
 npm run check:i18n
 ```
 
-It checks that every `{{placeholder}}` matches English and that nothing is left empty.
+It checks that every `{{placeholder}}` matches English, that nothing is left empty, and that every file is in the language list.
 
 To add a language:
 
-1. Copy `en.ts` to a new file named with its language code (for example `ff.ts` for Fulfulde) and translate it.
-2. Add the code to `LanguageCode` in `src/types/index.ts` and to the list in `src/i18n/languages.ts`.
-3. Import the file in `src/i18n/index.ts` and add it to `resources`.
-4. Run `npm run check:i18n` and `npm run build`.
+1. Copy `en.ts` to a new file named with its language code (for example `idu.ts` for Idoma) and translate it.
+2. Add the code to `LanguageCode` in `src/types/index.ts` and to the list in `src/i18n/languages.ts` (set `draft: true` until a native speaker has checked it).
+3. Run `npm run check:i18n` and `npm run build`. The new file is picked up automatically.
 
-The Yorùbá, Igbo, Hausa and Pidgin texts were written by the project team. Corrections from native speakers are welcome.
+The Yorùbá, Igbo, Hausa and Pidgin texts were written by the project team.
+The other 14 languages are **drafts**, marked “Draft” in the app. They will contain mistakes until native speakers check them.
+
+- **Fully translated:** Fulfulde, Kanuri, Nupe, Efịk, Ibibio and Gungbe.
+- **Partly translated:** Igala, Tyap, Jju, Obolo, Tiv and Ẹ̀dó. Menus, buttons and short words are translated; longer text stays in English rather than being guessed.
+- **Waiting for a translator:** Urhobo and Izon. They are listed so speakers can help, but almost all text is still in English.
+
+The drafts were first translated with AI help. Where Wikipedia’s volunteer translators have already translated interface words into a language (Efịk, Fulfulde, Gungbe, Ibibio, Igala, Jju, Kanuri, Nupe, Obolo and Tyap), those words were used. To approve a language after checking, remove `draft: true` for it in `src/i18n/languages.ts`. Corrections from native speakers are welcome.

@@ -92,6 +92,13 @@ export default function Calendar() {
               allDayText={t('calendar.allDay')}
               noEventsText={t('calendar.noEvents')}
               moreLinkText={(n) => t('calendar.more', { count: n })}
+              // Tooltips and screen-reader labels, so they follow the chosen language too.
+              buttonHints={{ prev: t('calendar.previous'), next: t('calendar.next'), today: t('calendar.today') }}
+              moreLinkHint={(n: number) => t('calendar.more', { count: n })}
+              viewHint={(buttonText: string) => buttonText}
+              closeHint={t('common.close')}
+              timeHint={t('event.when')}
+              eventHint={t('organiser.table.event')}
               dayMaxEvents={3}
               nowIndicator
               slotMinTime="07:00:00"

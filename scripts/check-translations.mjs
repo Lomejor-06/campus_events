@@ -31,6 +31,18 @@ const en = flatten(await load('en.ts'));
 const files = (await readdir(dir)).filter((f) => f.endsWith('.ts') && f !== 'en.ts').sort();
 let total = 0;
 
+// Every file must be in the language list (src/i18n/languages.ts), and every listed language needs a file.
+const { LANGUAGE_CODES } = await import(new URL('../src/i18n/languages.ts', import.meta.url).href);
+const fileCodes = ['en', ...files.map((f) => f.replace(/.ts$/, ''))];
+for (const code of LANGUAGE_CODES.filter((c) => !fileCodes.includes(c))) {
+  console.log(`✗ ${code}: listed in languages.ts but src/i18n/locales/${code}.ts is missing`);
+  total++;
+}
+for (const code of fileCodes.filter((c) => !LANGUAGE_CODES.includes(c))) {
+  console.log(`✗ ${code}: has a file but is not listed in languages.ts`);
+  total++;
+}
+
 for (const file of files) {
   const lang = file.replace(/\.ts$/, '');
   const strings = flatten(await load(file));

@@ -4,7 +4,10 @@
 export type Role = 'student' | 'pending_lecturer' | 'staff' | 'admin';
 export type EventStatus = 'draft' | 'published' | 'cancelled' | 'completed';
 export type Audience = 'everyone' | 'department';
-export type LanguageCode = 'en' | 'pcm' | 'yo' | 'ig' | 'ha';
+/** Codes follow ISO 639 (two letters where one exists, otherwise three). */
+export type LanguageCode =
+  | 'en' | 'pcm' | 'yo' | 'ig' | 'ha'
+  | 'ann' | 'bin' | 'efi' | 'ff' | 'guw' | 'ibb' | 'igl' | 'ijc' | 'kaj' | 'kcg' | 'knc' | 'nup' | 'tiv' | 'urh';
 
 export interface Department {
   id: number;
